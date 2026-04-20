@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Baby Cupcake ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  text-align: center;
+  background: linear-gradient(120deg, #ff9a9e, #fad0c4);
+  overflow-x: hidden;
+}
+
+.container {
+  margin-top: 10%;
+  padding: 20px;
+}
+
+button {
+  padding: 15px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 12px;
+  background: #ff4d6d;
+  color: white;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+/* ✨ glow */
+.glow {
+  animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 5px #ff4d6d; transform: scale(1); }
+  to { box-shadow: 0 0 25px #ff4d6d; transform: scale(1.05); }
+}
+
+#message {
+  margin-top: 25px;
+  font-size: 18px;
+  white-space: pre-line;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ❤️ hearts */
+.heart {
+  position: fixed;
+  top: -10px;
+  color: red;
+  font-size: 20px;
+  animation: fall 4s linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(110vh); opacity: 0; }
+}
+
+/* 🎁 gift */
+#gift {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 192, 203, 0.95);
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  font-size: 26px;
+}
+
+/* 🎉 confetti */
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  top: -10px;
+  animation: fallConfetti 3s linear forwards;
+}
+
+@keyframes fallConfetti {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🎉 Happy Birthday Baby Cupcake 🎂</h1>
+
+  <button id="mainBtn" onclick="nextMessage()">Open Gift 🎁</button>
+
+  <div id="message"></div>
+</div>
+
+<div id="gift">
+  <h1>🎁 Your Real Gift</h1>
+  <p>I LOVE YOUUU SOOO MUCH MY BABY CUPCAKE MWAAH MWAAAH 💖</p>
+</div>
+
+<script>
+const messages = [
+  "Okay first... you're officially 19 😏",
+  "Still cute though… actually cuter ❤️",
+  "You make my world better every day",
+  "Ready for your real message? 🥺"
+];
+
+const finalMessage = `Happy birthday my babyyy cupcakeeee 🥺💖 now you’re 19!! I’m so proud of you—look how far you’ve come. I know things haven’t always been easy for you since childhood, but you stayed strong and you made it, my love. You deserve everything good in this world.
+
+I hope today reminds you of how special you are, not just to me but to everyone lucky enough to know you. You’ve grown into such an amazing, strong, and kind person, and I admire you more than you even realize. Every challenge you went through shaped you into who you are today, and honestly, that person is someone I’m so proud to love.
+
+I wish I could be there right now to hug you tight, celebrate with you, and make this day even more special. But even if I’m not there physically, please know my heart is with you every second. I’m always cheering for you, always supporting you, and always loving you no matter what.
+
+More birthdays to come, and I promise one day soon I’ll be there to celebrate it with you in person. We’ll make so many memories together, laugh until we can’t breathe, and make up for all the moments we missed. You mean so much to me, more than words can ever explain.
+
+Enjoy your day, my love. You deserve all the happiness, love, and blessings today and always. I love you endlessly 🤍🎂✨`;
+
+let i = 0;
+let finalStage = false;
+
+function nextMessage() {
+  const box = document.getElementById("message");
+  const btn = document.getElementById("mainBtn");
+
+  if (i < messages.length) {
+    box.innerText = messages[i];
+    i++;
+  } else {
+    box.innerText = finalMessage;
+    startHearts();
+
+    finalStage = true;
+    btn.innerText = "Open Final Gift 🎁";
+    btn.classList.add("glow");
+  }
+}
+
+/* 🎁 gift + confetti trigger */
+document.getElementById("mainBtn").onclick = function () {
+  if (finalStage) {
+    document.getElementById("gift").style.display = "flex";
+    launchConfetti();
+  } else {
+    nextMessage();
+  }
+};
+
+/* 🎉 confetti function */
+function launchConfetti() {
+  for (let i = 0; i < 80; i++) {
+    const confetti = document.createElement("div");
+    confetti.classList.add("confetti");
+    confetti.style.left = Math.random() * 100 + "vw";
+    confetti.style.backgroundColor =
+      ["#ff4d6d", "#ffd166", "#06d6a0", "#4cc9f0", "#ffffff"][
+        Math.floor(Math.random() * 5)
+      ];
+    confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+    document.body.appendChild(confetti);
+
+    setTimeout(() => confetti.remove(), 3000);
+  }
+}
+
+/* ❤️ hearts */
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 4000);
+  }, 200);
+}
+</script>
+
+</body>
+</html>
